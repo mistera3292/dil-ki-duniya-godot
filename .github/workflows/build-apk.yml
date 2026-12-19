@@ -65,8 +65,13 @@ jobs:
       - name: Run Godot Headless Smoke Test & Scene Boot Verification
         run: |
           /tmp/godot-bin/godot --headless --path . --script res://tests/smoke_test.gd
-          /tmp/godot-bin/godot --headless --path . --quit-after 8
-          /tmp/godot-bin/godot --headless --path . --scene res://scenes/Main.tscn --quit-after 10
+          /tmp/godot-bin/godot --headless --path . --quit-after 8 2>&1 | tee /tmp/title_boot.log
+          /tmp/godot-bin/godot --headless --path . --scene res://scenes/Main.tscn --quit-after 12 2>&1 | tee /tmp/main_boot.log
+          if grep -qE "SCRIPT ERROR|ERROR: Failed to" /tmp/title_boot.log /tmp/main_boot.log; then
+            echo "Detected GDScript error during scene boot!"
+            exit 1
+          fi
+          echo "Zero GDScript errors on TitleScreen and Main boot!"
 
       - name: Export & Sign Android APK
         run: |
