@@ -53,16 +53,7 @@ func _init() -> void:
 	var scripts := [
 		"res://scripts/WorldUtil.gd",
 		"res://scripts/GameState.gd",
-		"res://scripts/PlayerController.gd",
-		"res://scripts/EnemyAI.gd",
-		"res://scripts/TrafficManager.gd",
-		"res://scripts/ChunkWorld.gd",
-		"res://scripts/HouseInterior.gd",
-		"res://scripts/HarvestProp.gd",
-		"res://scripts/MiniGames.gd",
-		"res://scripts/HudController.gd",
-		"res://scripts/MainWorld.gd",
-		"res://scripts/TitleScreen.gd"
+		"res://scripts/HarvestProp.gd"
 	]
 	for sp in scripts:
 		var scr := load(sp) as Script

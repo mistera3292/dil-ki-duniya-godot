@@ -129,7 +129,7 @@ func _on_toggle_interior(inside: bool) -> void:
 		GameState.toast("🌴 Back Outside!")
 
 func _input(event: InputEvent) -> void:
-	var blocked := hud.active_modal != null or arcade.visible or hud.hud_editing
+	var blocked: bool = (hud.active_modal != null) or arcade.visible or hud.hud_editing
 	player.handle_touch_input(event, hud.joy_pad.get_global_rect(), blocked)
 
 func _process(_delta: float) -> void:

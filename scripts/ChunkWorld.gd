@@ -305,7 +305,7 @@ func _populate_nature_chunk(root: Node3D, ox: float, oz: float, _cx: int, _cz: i
 func _play_idle_loop(node: Node) -> void:
 	var stack: Array[Node] = [node]
 	while stack.size() > 0:
-		var n := stack.pop_back()
+		var n: Node = stack.pop_back()
 		if n is AnimationPlayer:
 			var ap := n as AnimationPlayer
 			for an in ap.get_animation_list():

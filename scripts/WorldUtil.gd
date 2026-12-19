@@ -62,7 +62,7 @@ func add_trimesh_colliders(root: Node) -> void:
 	var meshes: Array[MeshInstance3D] = []
 	var stack: Array[Node] = [root]
 	while stack.size() > 0:
-		var n := stack.pop_back()
+		var n: Node = stack.pop_back()
 		if n is MeshInstance3D:
 			meshes.append(n as MeshInstance3D)
 		for c in n.get_children():

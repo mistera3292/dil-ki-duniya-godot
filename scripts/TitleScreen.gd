@@ -65,7 +65,7 @@ func _load_preview(gender: String) -> void:
 func _play_wave(node: Node) -> void:
 	var stack: Array[Node] = [node]
 	while stack.size() > 0:
-		var n := stack.pop_back()
+		var n: Node = stack.pop_back()
 		if n is AnimationPlayer:
 			var ap := n as AnimationPlayer
 			for an in ap.get_animation_list():

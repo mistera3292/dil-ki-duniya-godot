@@ -183,7 +183,7 @@ func _render_quiz() -> void:
 		var b := Button.new()
 		b.text = item["opts"][i]
 		b.custom_minimum_size = Vector2(0, 48)
-		var chosen := i
+		var chosen: int = i
 		b.pressed.connect(func():
 			if chosen == item["a"]:
 				GameState.add_coins(45)
@@ -259,10 +259,10 @@ func _draw_racer() -> void:
 	for l in 3:
 		racer_board.draw_rect(Rect2(l * lw + 6, 0, lw - 12, sz.y), Color(0.18, 0.21, 0.28))
 	for it in racer_items:
-		var cx := it["lane"] * lw + lw * 0.5
+		var cx: float = float(it["lane"]) * lw + lw * 0.5
 		var col := Color(1.0, 0.85, 0.2) if it["kind"] == "coin" else Color(0.95, 0.28, 0.35)
-		racer_board.draw_circle(Vector2(cx, it["y"]), 15.0, col)
-	var px := racer_lane * lw + lw * 0.5
+		racer_board.draw_circle(Vector2(cx, float(it["y"])), 15.0, col)
+	var px: float = racer_lane * lw + lw * 0.5
 	racer_board.draw_rect(Rect2(px - 22, sz.y - 52, 44, 34), Color(0.22, 0.90, 0.78))
 
 func _draw_rhythm() -> void:
@@ -271,5 +271,5 @@ func _draw_rhythm() -> void:
 	var lw := sz.x / 4.0
 	rhythm_board.draw_line(Vector2(0, sz.y - 32), Vector2(sz.x, sz.y - 32), Color(1.0, 0.82, 0.25), 3.0)
 	for n in beat_notes:
-		var cx := n["lane"] * lw + lw * 0.5
-		rhythm_board.draw_circle(Vector2(cx, n["y"]), 16.0, Color(0.98, 0.42, 0.75))
+		var cx: float = float(n["lane"]) * lw + lw * 0.5
+		rhythm_board.draw_circle(Vector2(cx, float(n["y"])), 16.0, Color(0.98, 0.42, 0.75))

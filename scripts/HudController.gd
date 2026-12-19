@@ -413,7 +413,7 @@ func _fill_settings_modal() -> void:
 	var l3 := Label.new(); l3.text = "Day / Night Cycle:"; l3.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for m in ["slow", "day", "sunset", "night"]:
 		var mb := Button.new(); mb.text = m.capitalize()
-		var mode := m
+		var mode: String = m
 		mb.pressed.connect(func(): GameState.settings["day_mode"] = mode; GameState.save_game())
 		row3.add_child(mb)
 	body.add_child(row3)
@@ -439,7 +439,7 @@ func _open_shop() -> void:
 		var lbl := Label.new()
 		lbl.text = "%s (Speed %.0f)" % [v["name"], v["speed"]]
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var owned := v["id"] in GameState.owned_vehicles
+		var owned: bool = v["id"] in GameState.owned_vehicles
 		var btn := Button.new()
 		btn.text = "Ride / Drive" if owned else ("Buy %d 🪙" % v["price"])
 		var vid: String = v["id"]
@@ -469,7 +469,7 @@ func _open_quests() -> void:
 		var hb := HBoxContainer.new()
 		var cur: int = int(GameState.stats.get(q["key"], 0))
 		var need: int = q["need"]
-		var claimed := q["id"] in GameState.claimed_quests
+		var claimed: bool = q["id"] in GameState.claimed_quests
 		var lbl := Label.new()
 		var title: String = q["title_ur"] if is_ur else q["title_en"]
 		var desc: String = q["desc_ur"] if is_ur else q["desc_en"]
@@ -477,7 +477,7 @@ func _open_quests() -> void:
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var btn := Button.new()
 		btn.text = "Done ✓" if claimed else ("Claim!" if cur >= need else "Active")
-		var qdata := q
+		var qdata: Dictionary = q
 		btn.pressed.connect(func():
 			if not (qdata["id"] in GameState.claimed_quests) and int(GameState.stats.get(qdata["key"], 0)) >= qdata["need"]:
 				GameState.claimed_quests.append(qdata["id"])
